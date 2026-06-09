@@ -1,0 +1,58 @@
+﻿@model IEnumerable<FurnitureStore.Models.Product>
+@{
+    ViewData["Title"] = "Каталог";
+    var filter = ViewBag.Filter as FurnitureStore.ViewModels.CatalogFilterViewModel;
+    var categories = ViewBag.Categories as IEnumerable<FurnitureStore.Models.Category>;
+}
+
+<div class="row">
+    <div class="col-lg-3">
+        <form method="get" class="card card-body mb-4">
+            <h5>Фильтры</h5>
+
+            <input type="text" class="form-control mb-2" name="Search" value="@filter?.Search" placeholder="Поиск" />
+
+            <select class="form-select mb-2" name="CategoryId">
+                <option value="">Все категории</option>
+                @if (categories != null)
+                {
+                    foreach (var cat in categories)
+                    {
+                        <option value="@cat.Id" selected="@(filter?.CategoryId == cat.Id)">@cat.Name</option>
+                    }
+                }
+            </select>
+
+            <input type="number" step="0.01" class="form-control mb-2" name="MinPrice" placeholder="Цена от" value="@filter?.MinPrice" />
+            <input type="number" step="0.01" class="form-control mb-2" name="MaxPrice" placeholder="Цена до" value="@filter?.MaxPrice" />
+
+            <input type="text" class="form-control mb-2" name="Material" placeholder="Материал" value="@filter?.Material" />
+            <input type="text" class="form-control mb-2" name="Color" placeholder="Цвет" value="@filter?.Color" />
+            <input type="text" class="form-control mb-2" name="Style" placeholder="Стиль" value="@filter?.Style" />
+
+            <select class="form-select mb-3" name="SortBy">
+                <option value="newest" selected="@(filter?.SortBy == "newest")">Сначала новые</option>
+                <option value="price_asc" selected="@(filter?.SortBy == "price_asc")">Цена по возрастанию</option>
+                <option value="price_desc" selected="@(filter?.SortBy == "price_desc")">Цена по убыванию</option>
+            </select>
+
+            <button class="btn btn-primary">Применить</button>
+        </form>
+    </div>
+
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="mb-0">Каталог</h2>
+            <span class="text-muted">Найдено: @ViewBag.TotalCount</span>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-xl-4">
+                    @await Html.PartialAsync("_ProductCard", item)
+                </div>
+            }
+        </div>
+    </div>
+</div>

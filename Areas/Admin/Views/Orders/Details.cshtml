@@ -1,0 +1,46 @@
+﻿@model FurnitureStore.Models.Order
+@{
+    ViewData["Title"] = "Заказ";
+}
+
+<h1>Заказ #@Model.Id</h1>
+
+<div class="card card-body mb-3">
+    <p><strong>Пользователь:</strong> @Model.User.Email</p>
+    <p><strong>Дата:</strong> @Model.OrderDate.ToLocalTime()</p>
+    <p><strong>Статус:</strong> @Model.Status</p>
+    <p><strong>Адрес:</strong> @Model.ShippingAddress</p>
+    <p><strong>Телефон:</strong> @Model.Phone</p>
+    <p><strong>Сумма:</strong> @Model.TotalAmount.ToString("C")</p>
+</div>
+
+<form asp-action="ChangeStatus" method="post" class="mb-3">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <select name="status" class="form-select mb-2">
+        @foreach (var status in Enum.GetValues(typeof(FurnitureStore.Models.Enums.OrderStatus)))
+        {
+            <option value="@status">@status</option>
+        }
+    </select>
+    <button class="btn btn-primary">Изменить статус</button>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Количество</th>
+            <th>Цена</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Items)
+    {
+        <tr>
+            <td>@item.Product.Name</td>
+            <td>@item.Quantity</td>
+            <td>@item.UnitPrice.ToString("C")</td>
+        </tr>
+    }
+    </tbody>
+</table>

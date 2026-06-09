@@ -1,0 +1,12 @@
+﻿@model FurnitureStore.Models.Order
+@{
+    ViewData["Title"] = "Подтверждение заказа";
+}
+
+<div class="text-center">
+    <h1 class="text-success">Заказ успешно оформлен</h1>
+    <p>Номер заказа: <strong>#@Model.Id</strong></p>
+    <p>Статус: <strong>@Model.Status</strong></p>
+    <p>Сумма: <strong>@Model.TotalAmount.ToString("C")</strong></p>
+    <a asp-controller="Profile" asp-action="Orders" class="btn btn-primary">Мои заказы</a>
+</div>

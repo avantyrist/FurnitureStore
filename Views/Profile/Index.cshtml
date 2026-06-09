@@ -1,0 +1,14 @@
+﻿@model FurnitureStore.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<h1>Профиль</h1>
+
+<div class="card card-body">
+    <p><strong>Имя:</strong> @Model.FullName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Телефон:</strong> @Model.PhoneNumber</p>
+    <p><strong>Адрес:</strong> @Model.Address</p>
+    <a asp-action="Orders" class="btn btn-primary">Мои заказы</a>
+</div>

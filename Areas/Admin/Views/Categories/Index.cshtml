@@ -1,0 +1,26 @@
+﻿@model IEnumerable<FurnitureStore.Models.Category>
+@{
+    ViewData["Title"] = "Категории";
+}
+
+<h1>Категории</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>ParentCategoryId</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Id</td>
+            <td>@c.Name</td>
+            <td>@c.ParentCategoryId</td>
+        </tr>
+    }
+    </tbody>
+</table>
